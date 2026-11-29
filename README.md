@@ -29,7 +29,7 @@
 
 Example:
 
-<img width="363" height="327" alt="image" src="https://github.com/user-attachments/assets/47dab729-d380-4f0b-bf1e-7933926e0044" />
+<img width="362" height="356" alt="image" src="https://github.com/user-attachments/assets/b9bff40f-60db-4e45-b738-d5483883665e" />
 
 ---
 
