@@ -18,6 +18,7 @@ a = Analysis(
         ('ethernet_monitor_icon.ico', '.'),
         ('icon.png', '.'),
         ('icon_warning.png', '.'),
+        ('icon_auto.png', '.'),
     ] + collect_data_files('pystray') + collect_data_files('winotify'),
     hiddenimports=[
         'win32com.client',

@@ -22,6 +22,7 @@
   * Adjust monitoring and notification intervals
   * Toggle autostart on system boot
 - 🔒 **Single-instance protection** — launching a second copy while one is already running exits immediately instead of creating a duplicate tray icon.
+- 🔧 **Automatic failure correction** (optional) — when the cable is unplugged or the link speed drops, the app can reset the adapter (disable → re-enable) and retry on a back-off schedule (1 min → 2 min → 5 min → 10 min → 30 min → 1 h → 2 h → 4 h), notifying you at every step. Requires running as administrator.
 - 📁 Configuration stored in `config.json` (auto-generated)
 - 🪟 Minimal, icon-based tray presence with dynamic icon change on warning
 - 📜 Rotating log file (`ethernet_monitor.log`, capped at 10 MB) for activity and error tracking
@@ -50,6 +51,7 @@ When you run the program for the first time, a tray icon will appear:
 
 - ⚪ **Standard icon** – Ethernet is running at or above the expected speed.
 - 🔴 **Red icon** – Speed is lower than expected, the cable is unplugged, the adapter is disabled, or the selected adapter can't be found.
+- 🟣 **Purple "LAN" icon** – Automatic failure correction is currently trying to repair the link.
 
 ### Right-click the tray icon to open the menu. Here's what each option does:
 
@@ -62,6 +64,7 @@ When you run the program for the first time, a tray icon will appear:
 | `Current Link Speed:`   | Shows the current link speed of the selected adapter (or its state, e.g. `Unplugged` / `Disabled` / `Not Found`). |
 | `Check Interval`        | Frequency (in seconds or minutes) to check the adapter status.                |
 | `Notification Interval` | How often to show speed warnings (prevents spamming).                         |
+| `Automatic failure correction` | When enabled, resets the adapter on an unplugged cable or low speed and retries on a back-off schedule (see [Automatic Failure Correction](#-automatic-failure-correction)). Requires administrator rights. |
 | `Open Config Folder`    | Opens the folder where `config.json` and log files are stored.                |
 | `Open Network Adapters Folder` | Opens Windows' Network Connections panel. Same as left-clicking the tray icon. |
 | `Start with Windows`    | Enable/disable automatic start when Windows boots.                            |
@@ -70,6 +73,20 @@ When you run the program for the first time, a tray icon will appear:
 | `Quit`                  | Exits the application and removes tray icon.                                  |
 
 💡 **Tip:** Left-click the tray icon at any time to jump straight to Windows' Network Adapters window.
+
+---
+
+## 🔧 Automatic Failure Correction
+
+Enable `Automatic failure correction` in the tray menu to let EthernetMonitor try to repair a broken link by itself.
+
+- When the cable is unplugged or the speed drops below the expected value, the app resets the adapter: disable → confirm disabled → re-enable → confirm enabled → wait for the link to come back.
+- If the problem persists it retries after 1 min, 2 min, 5 min, 10 min, 30 min, 1 hour, 2 hours and 4 hours. Your `Check Interval` setting is never changed.
+- You are notified when recovery starts, after every attempt, on success, and when it gives up. After giving up it stays off until a healthy connection is detected again.
+- While recovery is running the tray icon switches to the purple "LAN" icon.
+- If the adapter is found disabled (at startup or while the app is running), the app asks whether to re-enable it instead of doing it silently (you most likely disabled it on purpose).
+
+> ⚠️ Resetting an adapter requires administrator rights. Being logged in with an administrator account is **not** enough — Windows UAC gives normal launches a filtered token, so the app must be started with **Run as administrator**. Turning the option on without elevation offers to restart the app elevated; if it is on in the config but the app was started normally, the menu entry reads `Automatic failure correction (requires administrator)` and a notification says it is inactive.
 
 ---
 
@@ -83,7 +100,8 @@ Located at `config.json`, it stores your preferences. Example structure:
   "expected_speed_mbps": 1000,
   "check_interval_seconds": 60,
   "notification_interval_seconds": 60,
-  "start_with_windows": false
+  "start_with_windows": false,
+  "auto_failure_correction": false
 }
 ```
 
@@ -94,10 +112,11 @@ You normally don't need to edit this manually – use the tray menu instead.
 ## 🛡️ Requirements
 
 - Windows 10 or 11
+- Administrator rights (only needed for `Automatic failure correction`)
 
 -------Optional--------
 
-- Python 3.14 (only for development / running from source; tested on 3.14.4. End-users can use the compiled `.exe` instead.)
+- Python 3.14 (only for development / running from source; tested on 3.14.10. End-users can use the compiled `.exe` instead.)
 - Libraries (included in packaged build, see `requirements.txt`):
   * `psutil`
   * `pystray`
@@ -118,6 +137,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python ethernet_monitor.py
 ```
+
+> **Note:** If `pip install -r requirements.txt` fails with a permission error while reading a cached wheel (e.g. `[Errno 13] Permission denied: ...\pip\cache\...`), clear the pip cache first or install without it:
+>
+> ```
+> python -m pip cache purge
+> python -m pip install -r requirements.txt
+> ```
+>
+> or
+>
+> ```
+> python -m pip install --no-cache-dir -r requirements.txt
+> ```
 
 The `.venv` folder is intentionally not tracked in this repository — each user creates their own locally with the commands above.
 

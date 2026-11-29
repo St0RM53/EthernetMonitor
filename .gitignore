@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller build intermediates (dist/ is tracked on purpose - it holds the release exe)
+build/
+
+# Local runtime files
+*.log
