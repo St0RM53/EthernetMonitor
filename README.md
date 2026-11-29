@@ -78,7 +78,7 @@ When you run the program for the first time, a tray icon will appear:
 
 ## 🔧 Automatic Failure Correction
 
-Enable `Automatic failure correction` in the tray menu to let EthernetMonitor try to repair a broken link by itself.
+Enable `Automatic failure correction` in the tray menu to let EthernetMonitor try to repair a faulty adapter connection by itself.
 
 - When the cable is unplugged or the speed drops below the expected value, the app resets the adapter: disable → confirm disabled → re-enable → confirm enabled → wait for the link to come back.
 - If the problem persists it retries after 1 min, 2 min, 5 min, 10 min, 30 min, 1 hour, 2 hours and 4 hours. Your `Check Interval` setting is never changed.
