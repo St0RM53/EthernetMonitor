@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EthernetMonitor — Ethernet Link Speed & Status Monitor for Windows</title>
+  <meta name="description" content="EthernetMonitor is a lightweight Windows 10/11 system tray utility that monitors Ethernet link speed and connection status, with configurable alerts and optional adapter recovery.">
+  <link rel="canonical" href="https://st0rm53.github.io/EthernetMonitor/">
+  <meta name="google-site-verification" content="W89RVjQM_3Qfp-k5pz6ZIM7N5rF2b04NQ501YKaxIqE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EthernetMonitor">
+  <meta property="og:description" content="A lightweight Windows system tray utility for monitoring Ethernet link speed and connection status.">
+  <meta property="og:url" content="https://st0rm53.github.io/EthernetMonitor/">
+  <meta name="theme-color" content="#101827">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EthernetMonitor",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "A lightweight Windows system tray utility that monitors Ethernet link speed and connection status, with configurable notifications and optional adapter recovery.",
+    "softwareVersion": "See latest GitHub release",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "downloadUrl": "https://github.com/St0RM53/EthernetMonitor/releases",
+    "codeRepository": "https://github.com/St0RM53/EthernetMonitor"
+  }
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#121d30; --text:#edf3ff; --muted:#a9b8ce; --line:#263750; --accent:#62d5c7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(ellipse at 80% 0%,#18304b 0,transparent 42%),var(--bg); color:var(--text); }
+    main { width:min(1040px,calc(100% - 40px)); margin:auto; }
+    header { padding:76px 0 52px; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; }
+    h1 { font-size:clamp(2.5rem,7vw,4.7rem); line-height:1.05; letter-spacing:-.045em; margin:14px 0 20px; }
+    .lead { max-width:720px; color:var(--muted); font-size:1.18rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    a.button { display:inline-block; padding:11px 17px; border-radius:10px; text-decoration:none; font-weight:700; background:var(--accent); color:#06201e; }
+    a.button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+    section { padding:28px 0; }
+    h2 { font-size:1.65rem; letter-spacing:-.02em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    article { background:linear-gradient(145deg,#15243a,var(--panel)); border:1px solid var(--line); border-radius:15px; padding:20px; }
+    article h3 { margin:0 0 8px; font-size:1.05rem; }
+    article p, .muted { color:var(--muted); margin:0; }
+    .steps { padding-left:1.2rem; color:var(--muted); }
+    .steps li { padding:.28rem 0; }
+    a { color:var(--accent); }
+    footer { border-top:1px solid var(--line); margin-top:36px; padding:24px 0 42px; color:var(--muted); font-size:.92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Windows 10 / 11 · System tray utility</div>
+      <h1>EthernetMonitor</h1>
+      <p class="lead">Know when your Ethernet connection changes. EthernetMonitor keeps an eye on link speed and adapter status, then notifies you when something needs attention.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/St0RM53/EthernetMonitor/releases">Download latest release</a>
+        <a class="button secondary" href="https://github.com/St0RM53/EthernetMonitor">View source on GitHub</a>
+      </div>
+    </header>
+    <section>
+      <h2>What it monitors</h2>
+      <div class="grid">
+        <article><h3>Link speed</h3><p>Alerts when the negotiated Ethernet speed drops below your configured expectation.</p></article>
+        <article><h3>Connection status</h3><p>Detects an unplugged cable, a disabled adapter, or an adapter that is missing or renamed.</p></article>
+        <article><h3>Configurable checks</h3><p>Choose the network adapter, expected link speed, check interval, notification interval, and startup behavior.</p></article>
+        <article><h3>Optional recovery</h3><p>Can attempt to recover an adapter by disabling and re-enabling it. Administrator privileges are required for this feature.</p></article>
+        <article><h3>Portable and lightweight</h3><p>Runs from a portable executable without a traditional installation. Settings are stored in config.json.</p></article>
+        <article><h3>Useful diagnostics</h3><p>Writes to a rotating log so connection events and recovery attempts can be reviewed.</p></article>
+      </div>
+    </section>
+    <section>
+      <h2>Getting started</h2>
+      <ol class="steps">
+        <li>Open the <a href="https://github.com/St0RM53/EthernetMonitor/releases">Releases</a> page and download the latest executable.</li>
+        <li>Run EthernetMonitor and configure the adapter and expected link speed.</li>
+        <li>Adjust check and notification intervals to suit your setup.</li>
+        <li>Enable automatic adapter recovery only if you want it; recovery actions require administrator privileges.</li>
+      </ol>
+      <p class="muted">For configuration details and troubleshooting, see the project README.</p>
+      <div class="actions">
+        <a class="button secondary" href="https://github.com/St0RM53/EthernetMonitor#readme">Read documentation</a>
+        <a class="button secondary" href="https://github.com/St0RM53/EthernetMonitor/issues">Report an issue</a>
+        <a class="button secondary" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0 license</a>
+      </div>
+    </section>
+    <footer>EthernetMonitor is an open-source project by <a href="https://github.com/St0RM53">St0RM53</a>. Source code and releases are hosted on GitHub.</footer>
+  </main>
+</body>
+</html>
