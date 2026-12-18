@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://st0rm53.github.io/EthernetMonitor/sitemap.xml
